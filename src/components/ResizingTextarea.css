@@ -7,7 +7,7 @@
         line-height: 18px;
         font-size: 12px;
         font-weight: 200;
-        font-family: "Exo 2", serif;
+        font-family: "Exo 2", 'Noto Sans KR', serif;
     }
     & .sheet-component--resizing-textarea-container {
         display: grid;

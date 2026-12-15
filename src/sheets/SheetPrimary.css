@@ -112,7 +112,7 @@
             line-height: 27px;
             font-size: 18px;
             color: var(--v20-color-text);
-            font-family: 'Poiret One';
+            font-family: 'Poiret One', 'Noto Sans KR';
         }
 
         span {

@@ -1,18 +1,18 @@
 h1, h2, h3 {
-    font-family: 'Poiret One';
+    font-family: 'Poiret One', 'Noto Sans KR';
 }
 h4, h5, h6 {
-    font-family: 'Exo 2';
+    font-family: 'Exo 2', 'Noto Sans KR';
     font-weight: 200;
 }
 
 select, option {
-    font-family: 'Exo 2';
+    font-family: 'Exo 2', 'Noto Sans KR';
     font-weight: 200;
 }
 
 label {
-    font-family: 'Poiret One';
+    font-family: 'Poiret One', 'Noto Sans KR';
     font-weight: 200;
 }
 
