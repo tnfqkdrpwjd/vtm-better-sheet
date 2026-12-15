@@ -22,17 +22,19 @@ export const AttributeSelect = ({
   </SelectInput>
 );
 
-export const SkillSelect = ({ name, options, ...rest }: DOMProps<"select", {options?: string[]}>) => (
+export const SkillSelect = ({ name, options, ...rest }: DOMProps<"select", { options?: string[] }>) => (
   <SelectInput name={name} i18n="ability-u" {...rest}>
-    {!options ? null : options.map(key => <option key={key} value={key} data-i18n={`${key}-u`} />)}
+    {!options ? null : options.map((key) => <option key={key} value={key} data-i18n={`${key}-u`} />)}
     <option disabled data-i18n="talents-u"></option>
     {talents.map((key) => (
       <option key={key} value={key} data-i18n={`${key}-u`} />
     ))}
+    <option value={0}>---</option>
     <option disabled data-i18n="skills-u"></option>
     {skills.map((key) => (
       <option key={key} value={key} data-i18n={`${key}-u`} />
     ))}
+    <option value={0}>---</option>
     <option disabled data-i18n="knowledges-u"></option>
     {knowledges.map((key) => (
       <option key={key} value={key} data-i18n={`${key}-u`} />
