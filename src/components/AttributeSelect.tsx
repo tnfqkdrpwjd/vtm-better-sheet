@@ -44,3 +44,13 @@ export const SkillSelect = ({ name, options, ...rest }: DOMProps<"select", { opt
     </option>
   </SelectInput>
 );
+
+export const CombatSelect = ({ name, options, ...rest }: DOMProps<"select", { options?: string[] }>) => (
+  <SelectInput name={name} i18n="ability-u" {...rest}>
+    <option value="athletics" data-i18n="athletics-u" />
+    <option value="brawl" data-i18n="brawl-u" />
+    <option value="melee" data-i18n="melee-u" />
+    <option value="firearms" data-i18n="firearms-u" />
+    <option value={0}>---</option>
+  </SelectInput>
+);
