@@ -1,4 +1,7 @@
 {
+  "ability-talents-order": "streetwise,alertness,empathy,brawl,subterfuge,awareness,athletics,intimidation,leadership,expression",
+  "ability-skills-order": "performance,crafts,larceny,animalken,melee,survival,etiquette,drive,stealth,firearms",
+  "ability-knowledges-order": "science,law,investigation,occult,medicine,academics,finance,politics,technology,computer",
   "specialty-label": "스페셜 (10 = 2성공)",
   "Primary": "기본 사항",
   "MeritsFlaws": "장점 & 단점",

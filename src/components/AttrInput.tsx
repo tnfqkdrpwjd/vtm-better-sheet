@@ -5,8 +5,21 @@ import "./AttrInput.css";
 import { Input } from "./Input.tsx";
 import { Counter } from "./Counter.tsx";
 
-export const AttrInput = ({ i18n, name, from = 0, to }: { i18n: I18n; from: 0 | 1; to: number; name: string }) => (
+export const AttrInput = ({
+  i18n,
+  name,
+  from = 0,
+  to,
+  listItem,
+}: {
+  i18n: I18n;
+  from: 0 | 1;
+  to: number;
+  name: string;
+  listItem?: string;
+}) => (
   <div
+    data-i18n-list-item={listItem}
     className={cn("sheet-component sheet-component--attr-input", {
       "sheet-component--attr-input-expanding": to > 5,
     })}

@@ -1,4 +1,7 @@
 {
+  "ability-talents-order": "alertness,athletics,awareness,brawl,empathy,expression,intimidation,leadership,streetwise,subterfuge",
+  "ability-skills-order": "animalken,crafts,drive,etiquette,firearms,larceny,melee,performance,stealth,survival",
+  "ability-knowledges-order": "academics,computer,finance,investigation,law,medicine,occult,politics,science,technology",
 	"specialty-label": "Specialty (10 = 2 successes)",
 	"Primary": "Primary",
 	"MeritsFlaws": "Merits & Flaws",
