@@ -381,7 +381,8 @@ export const worker = () =>
         startRoll(template, (results) => {
           const { roll } = results.results;
           const successes = roll.result + diceBonus;
-          const resultNumber = Math.max(0, successes);
+          const fails = roll.dice.filter((d) => d === 1).length;
+          const resultNumber = Math.max(0, successes - fails);
           const result =
             resultNumber > 0 // eslint-disable-next-line sonarjs/no-nested-template-literals
               ? `${getTranslationByKey("roll-damage-deals")} ${resultNumber} ${getTranslationByKey(`roll-damage-pluralize-cardinal-${cardinalPluralizer.select(resultNumber)}`)}`
@@ -389,6 +390,7 @@ export const worker = () =>
           const rollData = {
             ...fromPairs(roll.dice.sort((a, b) => a - b).map((d, j) => [`dice${j + 1}`, d])),
             successes,
+            fails,
             difficulty,
             result,
             resultNumber,
@@ -434,7 +436,7 @@ export const worker = () =>
           const realDifficulty = difficulty || i(roll.expression.replace(/[^>]+>/, "").replace("cs>10", ""));
           const successes = roll.result + diceBonus;
           const fails = roll.dice.filter((d) => d === 1).length;
-          const resultNumber = Math.max(0, successes);
+          const resultNumber = Math.max(0, successes - fails);
           let result;
           if (resultNumber > 0) {
             // eslint-disable-next-line sonarjs/no-nested-template-literals
