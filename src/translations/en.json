@@ -1,4 +1,6 @@
-{"Primary": "Primary",
+{
+	"specialty-label": "Specialty (10 = 2 successes)",
+	"Primary": "Primary",
 	"MeritsFlaws": "Merits & Flaws",
 	"Powers": "Powers",
 	"OtherTraits": "Other Traits",

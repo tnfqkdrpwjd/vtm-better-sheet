@@ -352,7 +352,19 @@ export const worker = () =>
     initRolls() {
       const cardinalPluralizer = new Intl.PluralRules(this.language);
 
-      const damageRollHandler = ({ value, type = "lethal", difficulty = 6, connected = 0 }) => {
+      const getSpecialty = (callback) => {
+        getAttrs(["useSpecialty"], ({ useSpecialty }) => callback(Number(useSpecialty) === 1));
+      };
+
+      const countRoll = (roll, diceBonus = 0, specialty = false) => {
+        const extraSuccesses = specialty ? roll.dice.filter((d) => d === 10).length : 0;
+        const successes = roll.result + diceBonus + extraSuccesses;
+        const fails = roll.dice.filter((d) => d === 1).length;
+        const resultNumber = Math.max(0, successes - fails);
+        return { successes, fails, resultNumber };
+      };
+
+      const damageRollHandler = ({ value, type = "lethal", difficulty = 6, connected = 0, specialty = false }) => {
         const [value1, value2 = "+0"] = value.split(" ");
         const diceCount = i(value1);
         const diceBonus = i(value2);
@@ -380,9 +392,7 @@ export const worker = () =>
         console.log("doing damage roll", template);
         startRoll(template, (results) => {
           const { roll } = results.results;
-          const successes = roll.result + diceBonus;
-          const fails = roll.dice.filter((d) => d === 1).length;
-          const resultNumber = Math.max(0, successes - fails);
+          const { successes, fails, resultNumber } = countRoll(roll, diceBonus, specialty);
           const result =
             resultNumber > 0 // eslint-disable-next-line sonarjs/no-nested-template-literals
               ? `${getTranslationByKey("roll-damage-deals")} ${resultNumber} ${getTranslationByKey(`roll-damage-pluralize-cardinal-${cardinalPluralizer.select(resultNumber)}`)}`
@@ -400,7 +410,7 @@ export const worker = () =>
         });
       };
 
-      const rollHandler = ({ value, template, difficulty, name, namePrefix, damageRoll, damageType }) => {
+      const rollHandler = ({ value, template, difficulty, name, namePrefix, damageRoll, damageType, specialty = false }) => {
         const [value1, value2 = "+0"] = value.split(" ");
         const diceCount = i(value1);
         const diceBonus = i(value2);
@@ -434,9 +444,7 @@ export const worker = () =>
         startRoll(rollTemplate, (results) => {
           const { roll } = results.results;
           const realDifficulty = difficulty || i(roll.expression.replace(/[^>]+>/, "").replace("cs>10", ""));
-          const successes = roll.result + diceBonus;
-          const fails = roll.dice.filter((d) => d === 1).length;
-          const resultNumber = Math.max(0, successes - fails);
+          const { successes, fails, resultNumber } = countRoll(roll, diceBonus, specialty);
           let result;
           if (resultNumber > 0) {
             // eslint-disable-next-line sonarjs/no-nested-template-literals
@@ -463,6 +471,7 @@ export const worker = () =>
               value: `${i(damageValue) + i(resultNumber)} ${bonus}`,
               type: damageType,
               connected: 1,
+              specialty,
             });
           }
         });
@@ -579,7 +588,9 @@ export const worker = () =>
           }
         };
 
-        getRequiredAttrs([attribute], rollHandler);
+        getRequiredAttrs([attribute], (data) => {
+          getSpecialty((specialty) => rollHandler({ ...data, specialty }));
+        });
       };
       on("clicked:roll_attribute", (e) => eventHandler(e, false));
       on("clicked:repeating_powers:roll", (e) => eventHandler(e, true));
@@ -615,7 +626,7 @@ export const worker = () =>
           }
         );
       });
-      on("clicked:roll_custom", (e) => {
+      const customRollHandler = (specialty) => {
         const difficultyTemplate = `?{${getTranslationByKey("difficulty-label")}|6 }`;
         const diceCountTemplate = `?{${getTranslationByKey("dice-pool-label")}|1 }`;
         const rollTemplate = [
@@ -635,9 +646,7 @@ export const worker = () =>
           console.log("rolling custom roll", rollTemplate, results);
           const { roll } = results.results;
           const realDifficulty = i(roll.expression.replace(/[^>]+>/, "").replace("cs>10", ""));
-          const successes = roll.result;
-          const fails = roll.dice.filter((d) => d === 1).length;
-          const resultNumber = Math.max(0, successes - fails);
+          const { successes, fails, resultNumber } = countRoll(roll, 0, specialty);
           let result;
           if (resultNumber > 0) {
             // eslint-disable-next-line sonarjs/no-nested-template-literals
@@ -658,7 +667,9 @@ export const worker = () =>
           console.log("finishing roll", rollData, results);
           finishRoll(results.rollId, rollData);
         });
-      });
+      };
+
+      on("clicked:roll_custom", () => getSpecialty(customRollHandler));
     }
 
     initCombatSheet() {

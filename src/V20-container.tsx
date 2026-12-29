@@ -2,6 +2,7 @@ import { PropsWithChildren } from "react";
 import "./V20-container.css";
 import { blurry } from "./components/utility/blurry.tsx";
 import { RollButton } from "./components/Buttons.tsx";
+import { Checkbox } from "./components/Checkbox.tsx";
 
 export const V20Container = ({ children }: PropsWithChildren) => (
   <div
@@ -13,6 +14,9 @@ export const V20Container = ({ children }: PropsWithChildren) => (
     }}
   >
     <div className="sheet-header">
+      <div className="sheet-specialty-toggle">
+        <Checkbox name="useSpecialty" i18n="specialty-label" value="1" defaultChecked={false} />
+      </div>
       <div className="sheet-header-banner" />
       <RollButton name="custom" />
     </div>
