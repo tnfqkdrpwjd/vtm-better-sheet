@@ -5,7 +5,7 @@ import "./SheetCombat.css";
 import { ResizingTextarea } from "../components/ResizingTextarea.tsx";
 import { ConcealType, DamageType } from "../consts.ts";
 import { SelectInput } from "../components/SelectInput.tsx";
-import { SkillSelect, AttributeSelect } from "../components/AttributeSelect.tsx";
+import { CombatSelect, AttributeSelect } from "../components/AttributeSelect.tsx";
 import { RollButton } from "../components/Buttons.tsx";
 import { Checkbox } from "../components/Checkbox.tsx";
 import { Row, RowDescription } from "../components/Row.tsx";
@@ -65,7 +65,7 @@ export const SheetCombat = () => (
           <Row>
             <Input i18n="name-u" name="rollname" className="sheet-inputname" />
             <AttributeSelect name="rollAttr" />
-            <SkillSelect name="rollSkill" />
+            <CombatSelect name="rollSkill" />
             <Input type="number" name="difficulty" defaultValue={6} i18n="difficulty-label" />
             <RollButton
               data-template="combat"
@@ -92,7 +92,7 @@ export const SheetCombat = () => (
             <Row>
               <Input i18n="name-u" name="rollname" className="sheet-inputname" />
               <AttributeSelect name="rollAttr" />
-              <SkillSelect name="rollSkill" options={["brawl", "melee"]} />
+              <CombatSelect name="rollSkill" options={["brawl", "melee"]} />
               <Input type="number" name="rollAccuracy" defaultValue={0} i18n="accuracy-label" />
               <Input type="number" name="rollDifficulty" defaultValue={6} i18n="difficulty-label" />
               <RollButton
@@ -132,7 +132,7 @@ export const SheetCombat = () => (
             <Row>
               <Input i18n="name-u" name="rollname" className="sheet-inputname" />
               <AttributeSelect name="rollAttr" />
-              <SkillSelect name="rollSkill" options={["firearms"]} />
+              <CombatSelect name="rollSkill" options={["firearms"]} />
               <Input type="number" name="rollAccuracy" defaultValue={0} i18n="accuracy-label" />
               <Input type="number" name="rollDifficulty" defaultValue={6} i18n="difficulty-label" />
               <RollButton
@@ -168,7 +168,7 @@ export const SheetCombat = () => (
             <Checkbox i18n="onq-u" className="sheet-APIcheck" name="Equipped" />
             <Input i18n="name2-u" name="WeaponName" />
             <Input i18n="type-u" name="Type" list="melee-weapon-datalist" />
-            <SkillSelect name="rollSkill" options={["brawl", "melee"]} />
+            <CombatSelect name="rollSkill" options={["brawl", "melee"]} />
             <SelectInput i18n="type-u" name="Lethality">
               <option value={DamageType.Bashing} data-i18n="bashing-u" />
               <option value={DamageType.Lethal} data-i18n="lethal-u" />

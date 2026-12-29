@@ -149,12 +149,12 @@ export const meleeManeuvers: Record<
     damageExtra?: number,
   ]
 > = {
-  attack: [Attribute.Strength, "brawl", 0, 0, Attribute.Strength, 0],
+  attack: [Attribute.Dexterity, "brawl", 0, 0, Attribute.Strength, 0],
   throw: [Attribute.Strength, "brawl", 0, +1, Attribute.Strength, +1],
   grapple: [Attribute.Strength, "brawl", 0, 0],
   clinch: [Attribute.Strength, "brawl", 0, 0, Attribute.Strength],
   sweeping: [Attribute.Dexterity, "melee", 0, +1, Attribute.Strength],
-  disarm: [Attribute.Strength, "melee", 0, +1],
+  disarm: [Attribute.Dexterity, "melee", 0, +1],
   claws: [Attribute.Dexterity, "brawl", 0, 0, Attribute.Strength, +1],
   foot: [Attribute.Strength, "brawl", 0, +1, Attribute.Strength, +1],
   bite: [Attribute.Dexterity, "brawl", 1, 0, Attribute.Strength, +1],

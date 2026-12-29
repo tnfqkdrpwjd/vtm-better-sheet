@@ -9,6 +9,16 @@
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-areas: "left center right";
 
+    .sheet-specialty-toggle {
+        grid-area: left;
+        justify-self: center;
+        align-self: center;
+    }
+
+    .sheet-specialty-toggle input {
+        cursor: pointer;
+    }
+
     .sheet-header-banner {
         grid-area: center;
         display: block;
