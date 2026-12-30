@@ -23,7 +23,6 @@ export const V20 = ({ sheets }: { sheets: Partial<Record<I18n, () => ReactNode>>
       {(Object.keys(sheets) as I18n[]).map((section, i) => (
         <label data-i18n={section} htmlFor={`${SHEET_TYPE_ATTR}_${i}`} key={`section_${i}`} />
       ))}
-      <div style={{ flexGrow: 1 }}></div>
     </div>
     <input type="checkbox" style={{ display: "none" }} name="attr_V20_Initialized" defaultChecked={false} />
     {Object.values(sheets).map((Sheet, i) => (
