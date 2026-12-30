@@ -4,7 +4,7 @@ This is drop-in replacement for default Roll20 v20 charsheet, including automate
 
 ### important 
 - if you replace charsheet, up to ~10% of data will be lost due to incompatible changes in charsheet, but it will be mostly working fine.
-- only En and Ru translation are available due to way more content at it.
+- En, Ko and Ru translations are available.
 
 How to use:
 Copy HTML, CSS and appropriate translation from latest release to your game configuration.
@@ -28,3 +28,8 @@ Copy HTML, CSS and appropriate translation from latest release to your game conf
 - Path sins are semi-transparent if you are not caring about this level of sins anymore. This can resemble on becoming a monster
 - Discipline name in powers page has auto-completition
 - Generic roll button in header
+
+### Translation
+- Ability display order can be configured per language in `src/translations/`.
+- Use `ability-talents-order`, `ability-skills-order` and `ability-knowledges-order` to define the order of each ability group.
+- These values are comma-separated lists of internal ability identifiers (e.g. `streetwise,alertness,empathy`). Keep the identifiers in English and only change their order. Do not translate, rename or omit them.
