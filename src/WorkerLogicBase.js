@@ -12,28 +12,26 @@ export class WorkerLogicBase {
 
   constructor() {
     console.debug("initializing worker", this);
-    let initialized = false;
+    let listenersInitialized = false;
+    const initListeners = () => {
+      if (listenersInitialized) return;
+      listenersInitialized = true;
+      console.debug("initializing worker listeners");
+      this._initInternal();
+    };
+
     on("sheet:opened", (e) => {
       console.debug("sheet opened", e);
       getAttrs(["V20_Initialized"], ({ V20_Initialized }) => {
-        if (initialized) {
-          return;
-        }
-        initialized = true;
         console.debug("V20_Initialized", V20_Initialized);
         // noinspection EqualityComparisonWithCoercionJS
         if (!V20_Initialized || V20_Initialized == "0") {
           console.debug("initializing worker first load");
           this.initFirstTime(() => {
-            setAttrs({
-              V20_Initialized: true,
-            });
-            console.debug("initializing worker listeners");
-            this._initInternal();
+            setAttrs({ V20_Initialized: true }, {}, initListeners);
           });
         } else {
-          console.debug("initializing worker listeners");
-          this._initInternal();
+          initListeners();
         }
       });
     });

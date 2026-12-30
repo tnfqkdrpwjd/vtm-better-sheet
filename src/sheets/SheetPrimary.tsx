@@ -74,11 +74,13 @@ export const SheetPrimary = () => (
     <Section>
       <SectionHead i18n="abilities-u" />
       <SectionBody style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
-        <div data-i18n-list="ability-talents-order">
+        <div>
           <H3 i18n="talents-u" />
-          {talents.map((title) => (
-            <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
-          ))}
+          <div data-i18n-list="ability-talents-order">
+            {talents.map((title) => (
+              <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
+            ))}
+          </div>
           <RepeatingSection name="hobbyTalentList" className="sheet-primary--hobbies">
             {() => (
               <div className="sheet-component sheet-component--attr-input">
@@ -91,11 +93,13 @@ export const SheetPrimary = () => (
             )}
           </RepeatingSection>
         </div>
-        <div data-i18n-list="ability-skills-order">
+        <div>
           <H3 i18n="skills-u" />
-          {skills.map((title) => (
-            <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
-          ))}
+          <div data-i18n-list="ability-skills-order">
+            {skills.map((title) => (
+              <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
+            ))}
+          </div>
           <RepeatingSection name="hobbySkillList" className="sheet-primary--hobbies">
             {() => (
               <div className="sheet-component sheet-component--attr-input">
@@ -108,11 +112,13 @@ export const SheetPrimary = () => (
             )}
           </RepeatingSection>
         </div>
-        <div data-i18n-list="ability-knowledges-order">
+        <div>
           <H3 i18n="knowledges-u" />
-          {knowledges.map((title) => (
-            <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
-          ))}
+          <div data-i18n-list="ability-knowledges-order">
+            {knowledges.map((title) => (
+              <AttrInput key={title} i18n={`${title}-u`} from={0} to={10} name={title} listItem={title} />
+            ))}
+          </div>
           <RepeatingSection name="hobbyKnowledgeList" className="sheet-primary--hobbies">
             {() => (
               <div className="sheet-component sheet-component--attr-input">

@@ -304,8 +304,7 @@ export const worker = () =>
             attrs[`${rowID}_rollSkill`] = "brawl";
           }
           console.log("setting initial attrs", attrs);
-          setAttrs(attrs);
-          cb();
+          setAttrs(attrs, {}, cb);
         }
       );
     }

@@ -113,6 +113,7 @@
             font-size: 18px;
             color: var(--v20-color-text);
             font-family: 'Poiret One', 'Noto Sans KR';
+            font-weight: 700;
         }
 
         span {
